@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>IREC 2025 Results | Edmonds Rocketry Club</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="results">
+    <!-- Header, footer, altimeter and Donate bar are shared. Edit them once in js/layout.js -->
+    <div id="site-header"></div>
+
+    <main>
+    <div class="phead">
+      <div class="wrap">
+        <p class="eyebrow">Competition statistics</p>
+        <h1>IREC 2025: <span class="grad">the numbers</span></h1>
+        <p class="lead">
+          Team 116, Edmonds College, 10K COTS category. Dynamo flew to
+          within 156 feet of its target.
+        </p>
+      </div>
+    </div>
+
+    <section class="s" style="padding-top: 20px">
+      <div class="wrap">
+        <div class="facts" style="margin-top: 0">
+          <div class="glass fact">
+            <b class="grad">611.8</b><span>Final score</span>
+          </div>
+          <div class="glass fact">
+            <b class="grad">82 of 158</b
+            ><span>Overall rank among registered teams</span>
+          </div>
+          <div class="glass fact">
+            <b class="grad">56th</b
+            ><span>Rank in the 10K COTS category</span>
+          </div>
+          <div class="glass fact">
+            <b class="grad">No damage</b
+            ><span>Rocket recovered intact, full recovery points</span>
+          </div>
+        </div>
+        <p class="note">
+          All figures come from the
+          <a
+            href="https://docs.google.com/spreadsheets/d/1Un8z4GkGsnIpiH_49G3IDSR8Brj0xnQT/edit?gid=1885484975#gid=1885484975"
+            >IREC 2025 final scoresheet</a
+          >.
+        </p>
+      </div>
+    </section>
+
+    <section class="s alt">
+      <div class="wrap">
+        <p class="eyebrow">Flight</p>
+        <h2>Close to target and close to our model</h2>
+        <p class="lede">
+          We aimed for 10,000 ft. Dynamo reached 9,844 ft. Our simulation
+          predicted 10,274 ft, so the real flight landed within 4.2 percent
+          of the model.
+        </p>
+        <svg
+          class="alt-svg"
+          viewBox="0 0 720 170"
+          role="img"
+          aria-label="Altitude scale from 9,000 to 11,000 feet. Actual apogee 9,844 feet, target 10,000 feet, predicted 10,274 feet."
+        >
+          <defs>
+            <linearGradient id="ag" x1="0" x2="1">
+              <stop offset="0" stop-color="#5a86ff" />
+              <stop offset="1" stop-color="#3ddc7a" />
+            </linearGradient>
+          </defs>
+          <line class="axis" x1="30" y1="96" x2="690" y2="96" />
+          <line class="tgt" x1="360" y1="76" x2="360" y2="118" />
+          <line
+            x1="308.5"
+            y1="70"
+            x2="308.5"
+            y2="96"
+            stroke="#3ddc7a"
+            stroke-width="2"
+          />
+          <line
+            x1="450.4"
+            y1="70"
+            x2="450.4"
+            y2="96"
+            stroke="#5a86ff"
+            stroke-width="2"
+          />
+          <circle cx="308.5" cy="96" r="9" fill="#3ddc7a" />
+          <circle cx="450.4" cy="96" r="9" fill="#5a86ff" />
+          <text class="strong" x="312" y="58" text-anchor="end">
+            ACTUAL 9,844 ft
+          </text>
+          <text class="strong" x="447" y="58" text-anchor="start">
+            PREDICTED 10,274 ft
+          </text>
+          <text class="strong" x="360" y="140" text-anchor="middle">
+            TARGET 10,000 ft
+          </text>
+          <text x="30" y="122" text-anchor="start">9,000 ft</text>
+          <text x="690" y="122" text-anchor="end">11,000 ft</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="s">
+      <div class="wrap">
+        <p class="eyebrow">Score breakdown</p>
+        <h2>Strong flight, paperwork to fix</h2>
+        <p class="lede">
+          Each bar shows the points we earned out of the points available in
+          that part of the score.
+        </p>
+        <div class="score-grid">
+          <div class="bars">
+            <div class="bar-row">
+              <div class="lab">
+                <span>Flight performance</span><b>481.5 / 500</b>
+              </div>
+              <div class="track">
+                <div class="fillbar" style="width: 96.3%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="lab">
+                <span>Design and build</span><b>177 / 240</b>
+              </div>
+              <div class="track">
+                <div class="fillbar" style="width: 73.8%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="lab">
+                <span>Technical report, before penalty</span
+                ><b>123.3 / 200</b>
+              </div>
+              <div class="track">
+                <div class="fillbar" style="width: 61.7%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="lab">
+                <span>Entry and progress updates</span><b>30 / 60</b>
+              </div>
+              <div class="track">
+                <div class="fillbar" style="width: 50%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="lab">
+                <span>Late or administrative penalty</span><b>-200 pts</b>
+              </div>
+              <div class="track">
+                <div class="fillbar pen" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="callout">
+              <b>Where we lost the most.</b> A 200-point late or
+              administrative penalty on the technical report, and zero
+              points on two of the three progress updates. Without that
+              penalty our score would have been about 811.8, which would
+              have put us in the top 30 of the 87 teams in 10K COTS.
+            </div>
+            <p class="muted" style="margin-top: 20px">
+              None of this was about the rocket. Paperwork is the most
+              fixable part of our result, and our 2027 timeline schedules
+              every deadline early.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s alt">
+      <div class="wrap">
+        <p class="eyebrow">Scoresheet detail</p>
+        <h2>Dynamo's 2025 scoresheet</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Measure</th>
+                <th class="num">Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Category</td>
+                <td class="num">10K COTS</td>
+              </tr>
+              <tr>
+                <td>Target altitude</td>
+                <td class="num">10,000 ft</td>
+              </tr>
+              <tr>
+                <td>Actual altitude</td>
+                <td class="num">9,844 ft</td>
+              </tr>
+              <tr>
+                <td>Apogee prediction</td>
+                <td class="num">10,274 ft</td>
+              </tr>
+              <tr>
+                <td>Prediction error</td>
+                <td class="num">4.2%</td>
+              </tr>
+              <tr>
+                <td>Altitude score</td>
+                <td class="num">331.5</td>
+              </tr>
+              <tr>
+                <td>Recovery score</td>
+                <td class="num">150</td>
+              </tr>
+              <tr>
+                <td>Flight status</td>
+                <td class="num">No damage</td>
+              </tr>
+              <tr>
+                <td>Design quality</td>
+                <td class="num">80 / 120</td>
+              </tr>
+              <tr>
+                <td>Build quality</td>
+                <td class="num">97 / 120</td>
+              </tr>
+              <tr>
+                <td>Final score</td>
+                <td class="num">611.8</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          The competition had 158 registered teams, 142 of which launched
+          and 16 of which withdrew.
+        </p>
+      </div>
+    </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
