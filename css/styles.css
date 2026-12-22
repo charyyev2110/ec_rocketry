@@ -130,12 +130,7 @@ p a {
   text-decoration-color: rgba(255, 255, 255, 0.4);
 }
 .grad {
-  background: linear-gradient(
-    95deg,
-    #7da2ff 0%,
-    #53c6c0 55%,
-    #3ddc7a 100%
-  );
+  background: linear-gradient(95deg, #7da2ff 0%, #53c6c0 55%, #3ddc7a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -608,11 +603,7 @@ h2 + p {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(4, 10, 28, 0.85),
-    transparent 55%
-  );
+  background: linear-gradient(to top, rgba(4, 10, 28, 0.85), transparent 55%);
 }
 .b-photo .cap {
   position: absolute;
@@ -793,7 +784,7 @@ h2 + p {
 .team > img {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   height: auto;
   object-fit: cover;
   object-position: center 25%;
@@ -2009,15 +2000,17 @@ a.soc:hover {
 }
 
 /* Teams layout: 3 columns (6 cards = 2 tidy rows, 9 = 3 rows) */
+/* ===== Team cards v2 ===== */
 body[data-page="teams"] .cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 28px;
   align-items: stretch;
 }
 @media (max-width: 900px) {
   body[data-page="teams"] .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 }
 @media (max-width: 560px) {
@@ -2026,16 +2019,156 @@ body[data-page="teams"] .cards {
   }
 }
 
-/* Photo: same shape for everyone */
+.team {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.team:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Photo: one shape for everyone, softly faded into the card */
 .team .photo {
+  position: relative;
   aspect-ratio: 4 / 5 !important;
+  height: auto !important;
+  padding: 0 !important;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+.team .photo::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 38%;
+  background: linear-gradient(to top, rgba(8, 19, 58, 0.92), transparent);
+  pointer-events: none;
 }
 .team .photo img {
   width: 100%;
   height: 100%;
   aspect-ratio: auto;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 25%;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.team:hover .photo img {
+  transform: scale(1.05);
+}
+
+/* No photo yet: initials badge */
+.team .photo.initials {
+  display: grid;
+  place-items: center;
+  font: 800 clamp(3rem, 6vw, 4.6rem)/1 var(--font-display);
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.92);
+  background:
+    radial-gradient(
+      80% 80% at 30% 20%,
+      rgba(90, 134, 255, 0.55),
+      transparent 70%
+    ),
+    radial-gradient(
+      70% 70% at 90% 100%,
+      rgba(61, 220, 122, 0.35),
+      transparent 70%
+    ),
+    var(--bg-2);
+}
+
+/* Body: name, role pill, short bio, icon buttons pinned to the bottom */
+.team .body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 6px 24px 22px;
+  margin-top: -26px;
+  position: relative;
+  z-index: 1;
+}
+.team h4 {
+  order: 1;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px !important;
+}
+.team h3 {
+  order: 2;
+  align-self: flex-start;
+  font: 500 11px/1 var(--font-data);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-soft);
+  padding: 7px 11px;
+  border-radius: 99px;
+  background: rgba(61, 220, 122, 0.12);
+  border: 1px solid rgba(61, 220, 122, 0.32);
+  margin: 0 0 14px;
+}
+.team p {
+  order: 3;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.team .soc-row {
+  order: 4;
+  margin-top: auto;
+  padding-top: 16px;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+}
+.team .soc-row:not(:has(.soc)) {
+  display: none;
+}
+
+/* Social buttons: round icon buttons. Links without an icon stay as small text pills. */
+/* Social buttons: every link looks the same, whichever way it was written */
+.team .soc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line) !important;
+  background: var(--glass-hi);
+  color: #fff;
+  border-radius: 99px;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.team a:hover .soc,
+.team a.soc:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+}
+.team .soc:has(svg) {
+  font-size: 0;
+  gap: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+.team .soc:has(svg) svg {
+  width: 18px;
+  height: 18px;
+}
+.team .soc:not(:has(svg)) {
+  padding: 0 16px;
+  height: 40px;
+  font: 600 13px/1 var(--font-body);
 }
 
 /* Card body: name first and large, role as a small green tag, socials pinned to the bottom */
@@ -2043,7 +2176,7 @@ body[data-page="teams"] .cards {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 22px 24px 24px;
+  padding: 40px 24px 24px;
 }
 .team h4 {
   order: 1;
