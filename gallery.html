@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Gallery | Edmonds Rocketry Club</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/gallery.css" />
+  </head>
+  <body data-page="gallery">
+    <!-- Header, footer, altimeter and Donate bar are shared. Edit them once in js/layout.js -->
+    <div id="site-header"></div>
+
+    <main>
+      <div class="phead">
+        <div class="wrap">
+          <p class="eyebrow">Gallery</p>
+          <h1>Life in the <span class="grad">rocketry club</span></h1>
+          <p class="lead">Build nights, test days and launch weekends, from the people who were there.</p>
+        </div>
+      </div>
+
+      <section class="s" style="padding-top: 10px">
+        <div class="wrap">
+          <div class="g-filters" id="g-filters" role="group" aria-label="Filter photos and videos"></div>
+          <div class="g-grid" id="g-grid"></div>
+          <p class="muted" id="g-empty" hidden>No photos yet. Check back soon.</p>
+          <div class="expand">
+            <button class="btn ghost" type="button" id="g-more" hidden><span>Show more</span>
+              <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+      <div class="lb-stage" id="lb-stage"></div>
+      <button type="button" id="lb-close" aria-label="Close">&times;</button>
+      <button type="button" id="lb-prev" aria-label="Previous">&#8249;</button>
+      <button type="button" id="lb-next" aria-label="Next">&#8250;</button>
+      <div class="lb-bar"><span id="lb-cap"></span><span id="lb-count"></span></div>
+    </div>
+
+    <div id="site-footer"></div>
+
+    <script src="js/gallery-data.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+  </body>
+</html>
